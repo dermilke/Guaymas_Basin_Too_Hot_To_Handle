@@ -73,7 +73,6 @@ datatable_aromatics <- datalist %>%
 # those modules in a stacked barplot
 purrr::map(unique(aromatics_degradation_pathways$Module), function(module_tmp) {
   datatable_aromatics %>%
-    filter(Module == "M00534") %>%
     filter(Core %in% c("U1545B", "U1547B")) %>%
     ggplot(aes(x = as.factor(Temperature), y = Abundance*100, fill = Group)) +
     geom_bar(stat = "identity", position = "stack") +
